@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You </title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{margin:0;height:100vh;overflow:hidden;background:radial-gradient(circle at top,#ffdde1,#ee9ca7);display:flex;justify-content:center;align-items:center;}
+
+/* LOCK SCREEN */
+.lock{position:fixed;inset:0;background:radial-gradient(circle at top,#ff758f,#ff4d6d);display:flex;justify-content:center;align-items:center;z-index:10;}
+.lock-box{background:rgba(255,255,255,.25);backdrop-filter:blur(20px);padding:30px;border-radius:30px;text-align:center;box-shadow:0 25px 50px rgba(0,0,0,.2);color:white;width:300px;animation:pop .6s ease;}
+.lock-box h1{font-family:'Pacifico',cursive;margin-bottom:10px;}
+.lock-box input{width:100%;padding:12px;border:none;border-radius:20px;font-size:1rem;margin-top:10px;text-align:center;outline:none;}
+.lock-box button{margin-top:15px;padding:12px 30px;border:none;border-radius:25px;background:white;color:#ff4d6d;font-size:1rem;cursor:pointer;}
+.error{margin-top:10px;font-size:.9rem;display:none;}
+
+/* PAGES */
+.page{display:none;text-align:center;padding:25px}
+.page.active{display:block}
+.glass{background:rgba(255,255,255,.25);backdrop-filter:blur(18px);border-radius:25px;padding:25px;box-shadow:0 25px 50px rgba(0,0,0,.15);}
+h1{font-family:'Pacifico',cursive;font-size:2.8rem;color:#fff;}
+button.yes{background:linear-gradient(135deg,#ff4d6d,#ff758f);color:white;padding:14px 34px;border:none;border-radius:50px;font-size:1.1rem;margin:12px;cursor:pointer;}
+.no{background:white;color:#ff4d6d;position:absolute;padding:14px 34px;border:none;border-radius:50px;cursor:pointer;}
+.no-text{display:none;color:white;margin-top:15px}
+.mail{font-size:5rem;cursor:pointer;animation:float 1.8s infinite}
+.card{background:rgba(255,255,255,.9);border-radius:22px;padding:18px;width:270px;margin:20px auto;display:none;}
+.card img{width:100%;height:190px;object-fit:cover;border-radius:18px;}
+.card p{color:#ff4d6d;margin-top:10px}
+.final{display:none;color:white;font-size:2.3rem}
+
+/* FLOATING HEARTS */
+.float{position:fixed;bottom:-20px;font-size:1.6rem;animation:floatUp 4.5s linear forwards;}
+.fallingHeart{position:absolute;font-size:2rem;animation:fall 3s linear forwards;cursor:pointer;}
+
+/* ANIMATED LOVE TEXT */
+#loveText{font-size:3rem;font-family:'Pacifico',cursive;background: linear-gradient(45deg,#ff758f,#ff4d6d,#ff758f);-webkit-background-clip: text;-webkit-text-fill-color: transparent;animation: shimmer 2s linear infinite;}
+#bigHeart{font-size:6rem;cursor:pointer;transition: all 0.2s ease;}
+@keyframes shimmer{0%{background-position:0 0;}100%{background-position:200% 0;}}
+@keyframes pulse{50%{transform:scale(1.2)}}
+@keyframes pop{from{opacity:0;transform:scale(.5)}}
+@keyframes float{50%{transform:translateY(-15px)}}
+@keyframes floatUp{to{transform:translateY(-120vh);opacity:0}}
+@keyframes fall{0%{top:-30px;}100%{top:300px;opacity:0;}}
+</style>
+</head>
+
+<body>
+<!-- PAGE 1: LOCK -->
+<div class="lock" id="lock">
+  <div class="lock-box">
+    <h1>&#128274;</h1>
+    <h2>Private Love Letter</h2>
+    <input type="password" id="pass" placeholder="Enter password">
+    <button onclick="unlock()">Unlock</button>
+    <div class="error" id="error">Wrong password &#128530;</div>
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 2: WILL YOU BE MY VALENTINE -->
+<div class="page glass" id="p2">
+  <h1 id="type"></h1>
+  <button class="yes" onclick="go(3)">Yes &#128150;</button>
+  <button class="no" id="noBtn">No &#128530;</button>
+  <div class="no-text" id="noTxt">
+    you don't love me babyyy &#129402; click yess &#128530;
+  </div>
+</div>
+
+<!-- PAGE 3: HEART CATCHING GAME -->
+<div class="page glass" id="p3">
+  <h1>Catch the Hearts mehnat karo thodi &#10084;&#65039;</h1>
+  <p>Click 15 hearts to continue!</p>
+  <div id="gameArea" style="position:relative;height:300px;"></div>
+  <p id="scoreText" style="color:white;font-size:1.2rem;margin-top:10px;">Hearts: 0 / 15</p>
+</div>
+
+<!-- PAGE 4: ENVELOPE WITH CARDS -->
+<div class="page glass" id="p4">
+  <div class="mail" onclick="nextCard()">&#128140;</div>
+  <div class="card" id="c1">
+    <img src="pic1.jpg">
+    <p>you are the best girlfriend in the world &#127757; &#128536; You make my bad days better and my good days even brighter. The way you care, the way you smile, the way you understand me I am honestly so lucky to have you.</p>
+  </div>
+  <div class="card" id="c2">
+    <img src="pic2.jpg">
+    <p>you are everything I ever dreamt of &#128150; &#128536; You came into my life quietly, but you changed everything. With you, even normal moments feel special, and I can be myself without pretending.</p>
+  </div>
+  <div class="card" id="c3">
+    <img src="pic3.jpg">
+    <p>I will love you forever babyyy muwahhh &#128150; &#128536; Through fights, through laughs, through silence and distance. I choose you today, tomorrow, and every day after. No matter what its always you.</p>
+  </div>
+  <button class="yes" onclick="nextCard()">Next &#128150;</button>
+</div>
+
+<!-- PAGE 5: BIG HEART -->
+<div class="page glass" id="p5">
+  <div id="bigHeart">&#128150;</div>
+  <div class="final" id="finalTxt" style="display:none;">I love you so much my baby muwahhh &#128150;&#128150;</div>
+</div>
+
+<!-- PAGE 6: FOREVER YOURS -->
+<div class="page glass" id="p6">
+  <h1>Forever Yours &#10084;&#65039; Thank you for choosing me, You are my heart, my home, and my everything.&#10084;&#65039;</h1>
+</div>
+
+<script>
+/* SETTINGS */
+const PASSWORD = "soumya";
+const herName = "soumya";
+
+/* LOCK */
+function unlock(){
+  const input=document.getElementById("pass").value;
+  if(input===PASSWORD){
+    document.getElementById("lock").style.display="none";
+    go(2);
+  }else{
+    document.getElementById("error").style.display="block";
+  }
+}
+
+/* TYPE */
+let text="Will you be my Valentine, "+herName+"?";
+let i=0;
+let typer=setInterval(()=>{
+  if(document.getElementById("type"))
+    document.getElementById("type").innerHTML+=text[i++]||"";
+  if(i>=text.length)clearInterval(typer);
+},75);
+
+/* NO BUTTON */
+const no=document.getElementById("noBtn");
+no.addEventListener("mouseover",()=>{
+  document.getElementById("noTxt").style.display="block";
+  no.style.left=Math.random()*80+"vw";
+  no.style.top=Math.random()*80+"vh";
+});
+
+/* PAGE FLOW */
+let cards=["c1","c2","c3"];
+let idx=0;
+function go(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  const page = document.getElementById("p"+n);
+  page.classList.add("active");
+
+  if(n===3) startGame(); // start heart catching game
+}
+
+/* ENVELOPE CARDS */
+function nextCard(){
+  cards.forEach(c=>document.getElementById(c).style.display="none");
+  if(idx<cards.length){
+    document.getElementById(cards[idx]).style.display="block";
+    idx++;
+  }else go(5);
+}
+
+/* START MUSIC */
+document.querySelector(".yes")?.addEventListener("click",()=>{
+  document.getElementById("music").play();
+  setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="float";
+    h.innerHTML="&#128150;";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4500);
+  },450);
+});
+
+/* HEART CATCHING GAME */
+let heartsCaught = 0;
+let gameInterval;
+function startGame(){
+  const gameArea=document.getElementById("gameArea");
+  const scoreText=document.getElementById("scoreText");
+  gameArea.innerHTML=""; heartsCaught=0;
+  scoreText.textContent = "Hearts: 0 / 15";
+
+  gameInterval=setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="fallingHeart";
+    h.style.left=Math.random()*90+"%";
+    h.innerHTML="&#10084;&#65039;";
+    h.onclick=()=>{
+      heartsCaught++; h.remove();
+      scoreText.textContent = "Hearts: "+heartsCaught+" / 15";
+      if(heartsCaught>=15){ // auto next page
+        clearInterval(gameInterval);
+        go(4);
+      }
+    };
+    gameArea.appendChild(h);
+    setTimeout(()=>h.remove(),3000);
+  },600);
+}
+
+/* BIG HEART PAGE */
+const bigHeart=document.getElementById("bigHeart");
+let heartClicks=0;
+bigHeart.addEventListener("click",()=>{
+  heartClicks++;
+  let size=6+heartClicks*0.5;
+  bigHeart.style.fontSize=size+"rem";
+  if(heartClicks>=10){ // burst
+    bigHeart.style.display="none";
+    document.getElementById("finalTxt").style.display="block";
+    // floating hearts
+    setInterval(()=>{
+      let f=document.createElement("div");
+      f.className="fallingHeart";
+      f.style.left=Math.random()*100+"vw";
+      f.style.fontSize=(15+Math.random()*20)+"px";
+      f.innerHTML="&#128150;";
+      document.getElementById("p5").appendChild(f);
+      setTimeout(()=>f.remove(),3000);
+    },400);
+    setTimeout(()=>go(6),5000);
+  }
+});
+</script>
+</body>
+</html>
